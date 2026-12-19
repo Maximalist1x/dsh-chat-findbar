@@ -1,0 +1,4 @@
+- insert:
+    - id: chat-findbar
+      name: 'dsh-chat-findbar'
+      config: {}

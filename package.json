@@ -1,0 +1,72 @@
+{
+  "name": "dsh-chat-findbar",
+  "version": "1.0.0",
+  "description": "Sublime-style find bar for the current DeepSeek Harness chat: cycle matches with Enter, see the full sentence, and keep the chat and result list in sync. English by default, Russian for Russian Harness locales.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Maximalist1x (https://github.com/Maximalist1x)",
+  "homepage": "https://github.com/Maximalist1x/dsh-chat-findbar#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Maximalist1x/dsh-chat-findbar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Maximalist1x/dsh-chat-findbar/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "chat",
+    "search",
+    "find",
+    "findbar",
+    "sublime-text",
+    "russian"
+  ],
+  "icon": "./icon.svg",
+  "scripts": {
+    "test": "node tests/host.test.mjs && node tests/client-logic.test.mjs",
+    "check": "node --check index.js && node --check client.js && npm test"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "README.ru.md",
+    "PUBLISHING.md",
+    "LICENSE",
+    "icon.svg",
+    "tests/*.test.mjs"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-shortcuts",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Chat findbar — Sublime-style search",
+    "description": "Search the visible text of the current chat. Ctrl+F opens the findbar; Enter and Shift+Enter cycle matches; results show full sentences; the result list and chat stay in sync. Ctrl+Alt+J closes the right sidebar. Reasoning and technical blocks are excluded."
+  }
+}
