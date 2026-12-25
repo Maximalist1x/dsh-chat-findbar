@@ -1,6 +1,6 @@
 {
   "name": "dsh-chat-findbar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Sublime-style find bar for the current DeepSeek Harness chat: cycle matches with Enter, see the full sentence, and keep the chat and result list in sync. English by default, Russian for Russian Harness locales.",
   "type": "module",
   "license": "MIT",

@@ -31,7 +31,7 @@ dsh plugin --profile <profile> add dsh-chat-findbar
 
 For a local checkout, use **Plugins → Add plugin** with the absolute path to this directory (or the equivalent `plugin_manager` `install_bundle` action). For development, install from the local directory; for normal use, install the npm package.
 
-The version tested with this release is DSH `0.3.0-rc.4`; the supported range is declared in `package.json` under `engines.dsh`.
+The plugin is tested with DSH `0.3.0-rc.4` and `0.3.0-rc.5`; the supported range is declared in `package.json` under `engines.dsh`.
 
 ## Keyboard shortcuts
 

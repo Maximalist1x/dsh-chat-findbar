@@ -4,7 +4,7 @@ Release checklist for the maintainer. The package is prepared for the public npm
 
 ## 1. Create the public GitHub repository
 
-Create `https://github.com/Maximalist1x/dsh-chat-findbar` and push this directory to it. Add the GitHub topic `dsh-plugin`. Create a `v1.0.0` tag/release after the first publish.
+Create `https://github.com/Maximalist1x/dsh-chat-findbar` and push this directory to it. Add the GitHub topic `dsh-plugin`. Create a `v1.0.1` tag/release after publishing.
 
 The package metadata already points at that repository:
 
@@ -43,7 +43,7 @@ npm pack --dry-run
 Install the exact version in a clean DSH profile:
 
 ```sh
-dsh plugin --profile <profile> add dsh-chat-findbar@1.0.0
+dsh plugin --profile <profile> add dsh-chat-findbar@1.0.1
 ```
 
 Then check that the Plugins page shows the plugin's English/Russian title and description, the Ctrl+F header button, and the search panel. A new npm version can take a while to become resolvable by DSH's installer; pinning the version and retrying is the safe check.
@@ -82,5 +82,5 @@ Native Discover only reads a plugin-index URL that a user adds in the profile. U
 - [ ] `README.md` contains the upstream fork notice and the comparison with `dsh-content-search`.
 - [ ] `LICENSE` preserves the upstream copyright and adds the fork's copyright.
 - [ ] `files` in `package.json` includes every runtime file, locale, README and icon; run `npm pack --dry-run` to verify.
-- [ ] The GitHub repository is public, has a `dsh-plugin` topic, and has a `v1.0.0` release/tag.
+- [ ] The GitHub repository is public, has a `dsh-plugin` topic, and has a `v1.0.1` release/tag.
 - [ ] A clean-profile install resolves and the panel opens with Ctrl+F.
