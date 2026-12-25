@@ -1,8 +1,14 @@
 # dsh-chat-findbar
 
+<img src="assets/icon-180.png" alt="Chat findbar icon" width="72" align="right">
+
 [Русская версия](README.ru.md)
 
 A Sublime Text–style find bar for the current DeepSeek Harness conversation. Press **Ctrl+F**, type a phrase, and press **Enter** to move from occurrence to occurrence. The right-hand result list and the chat stay in sync, and every hit shows its full sentence.
+
+![Animated preview: searching the chat, cycling matches and synchronized scrolling](assets/demo.gif)
+
+*Illustrative preview: Ctrl+F search, Enter cycling, and the chat and result list moving together. The real panel follows your DSH theme.*
 
 This is a community plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`DSH`).
 

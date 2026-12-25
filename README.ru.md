@@ -1,8 +1,14 @@
 # dsh-chat-findbar
 
+<img src="assets/icon-180.png" alt="Иконка Chat findbar" width="72" align="right">
+
 [English version](README.md)
 
 Поиск по текущему чату DeepSeek Harness в духе панели поиска Sublime Text. Нажмите **Ctrl+F**, введите фразу и переходите по совпадениям клавишей **Enter**. Правая лента результатов и чат синхронно прокручиваются, а каждое попадание показывает предложение целиком.
+
+![Анимированное превью: поиск по чату, перебор совпадений и синхронная прокрутка](assets/demo.gif)
+
+*Иллюстративное превью: поиск по Ctrl+F, перебор по Enter и синхронное движение чата и списка результатов. Настоящая панель оформляется в теме вашего DSH.*
 
 Это community-плагин для [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`DSH`).
 

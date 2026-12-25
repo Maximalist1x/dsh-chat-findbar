@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dsh-chat-findbar preview</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #1d2939;
+    background:
+      radial-gradient(1100px 620px at 12% 4%, #ffffff 0%, rgba(255,255,255,0) 55%),
+      radial-gradient(900px 600px at 100% 100%, #dfeaff 0%, rgba(223,234,255,0) 60%),
+      #eef3fb;
+  }
+  .page { width: 100%; height: 100%; padding: 22px 26px; display: flex; align-items: stretch; }
+  .window {
+    width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden;
+    border: 1px solid #d7e1f1; border-radius: 18px; background: #ffffff;
+    box-shadow: 0 24px 65px rgba(36, 63, 115, .15), 0 3px 12px rgba(36, 63, 115, .08);
+  }
+  .topbar {
+    height: 46px; flex: 0 0 46px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; background: #fbfdff; border-bottom: 1px solid #e4ebf5;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 650; color: #253b58; letter-spacing: .01em; }
+  .brand-glyph { width: 23px; height: 23px; border-radius: 7px; display: grid; place-items: center; background: linear-gradient(145deg,#82c9ff,#4a65e8); color: white; font-size: 11px; font-weight: 800; letter-spacing: -.04em; }
+  .brand small { margin-left: 2px; font-size: 10px; font-weight: 600; color: #8a99ad; letter-spacing: .08em; text-transform: uppercase; }
+  .preview-tag { font-size: 10px; font-weight: 600; color: #8090a6; letter-spacing: .06em; text-transform: uppercase; }
+  .workspace { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 394px; }
+  .chat-pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #ffffff; }
+  .chat-head { flex: 0 0 auto; padding: 17px 24px 13px; border-bottom: 1px solid #edf1f7; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .chat-head h1 { margin: 0 0 4px; font-size: 19px; line-height: 24px; letter-spacing: -.02em; color: #1a2a42; font-weight: 680; }
+  .chat-head p { margin: 0; font-size: 11.5px; color: #7a8aa0; }
+  .pill { margin-top: 2px; padding: 4px 9px; border: 1px solid #dfe8f5; border-radius: 999px; background: #f7faff; color: #708199; font-size: 10.5px; white-space: nowrap; }
+  .chat-scroll { flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 20px 32px 10px; position: relative; }
+  .chat-stack { width: 100%; max-width: 660px; margin: 0 auto; display: flex; flex-direction: column; gap: 21px; padding-bottom: 52px; }
+  .msg { max-width: 100%; font-size: 13px; line-height: 20px; }
+  .msg.user { align-self: flex-end; max-width: 76%; padding: 10px 14px; border: 1px solid #cfe1ff; border-radius: 16px 16px 5px 16px; background: #edf5ff; color: #193a69; }
+  .msg.assistant { align-self: stretch; color: #35465e; padding-left: 15px; border-left: 2px solid #dce7f7; }
+  .msg-label { display: block; margin-bottom: 4px; color: #8898ad; font-size: 10px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+  .msg.assistant .msg-label { color: #7c8da4; }
+  .msg p { margin: 0 0 10px; }
+  .msg p:last-child { margin-bottom: 0; }
+  .msg strong { font-weight: 650; color: #213b5d; }
+  .kw { background: #ffe45d; color: #1e2b3d; border-radius: 3px; padding: 0 1px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-weight: 600; }
+  .composer { flex: 0 0 auto; margin: 0 24px 15px; padding: 11px 12px 11px 15px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #fbfdff; border: 1px solid #d9e4f2; border-radius: 12px; color: #9aa9ba; font-size: 11.5px; }
+  .composer span { font-size: 10px; color: #a4b1c1; white-space: nowrap; }
+  .search-pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 15px 13px 12px; border-left: 1px solid #dce6f3; background: linear-gradient(180deg,#f8fbff 0%,#f5f9ff 100%); }
+  .search-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 3px 10px; }
+  .search-title { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 675; color: #1c3557; }
+  .search-title svg { color: #4d80ec; }
+  .search-sub { font-size: 10px; color: #90a0b4; }
+  .search-box { height: 34px; flex: 0 0 34px; display: flex; align-items: center; gap: 7px; padding: 0 8px; border: 1.5px solid #99baff; border-radius: 9px; background: #ffffff; box-shadow: 0 0 0 3px rgba(89,134,237,.09); color: #536e92; }
+  .search-box .query { flex: 1 1 auto; min-width: 0; font-size: 12.5px; color: #223a5c; font-weight: 560; }
+  .search-count { font-size: 10.5px; color: #6a84aa; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .nav { display: inline-flex; align-items: center; gap: 1px; margin-left: 2px; }
+  .nav span { width: 20px; height: 22px; display: inline-grid; place-items: center; border-radius: 4px; color: #6f8bb4; font-size: 13px; }
+  .nav span:hover { background: #eaf2ff; }
+  .clear { color: #9aacbf; font-size: 15px; line-height: 1; margin-left: 2px; }
+  .scopes { display: flex; align-items: center; gap: 4px; padding: 9px 2px 0; }
+  .scope { padding: 2px 7px; border: 1px solid #d7e3f4; border-radius: 6px; color: #7a8ca5; font-size: 10px; line-height: 15px; white-space: nowrap; }
+  .scope.on { border-color: transparent; background: #e4eefdf2; color: #254b85; font-weight: 620; }
+  .scope-note { margin: 6px 3px 8px; color: #8a9cb3; font-size: 10px; line-height: 15px; min-height: 15px; }
+  .results { flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 2px; }
+  .result { flex: 0 0 auto; padding: 9px 10px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; }
+  .result.active { border-color: #bbd4ff; background: #e9f2ff; box-shadow: 0 1px 2px rgba(60,100,170,.06); }
+  .result-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; color: #8a9bb0; font-size: 9.5px; font-weight: 630; letter-spacing: .06em; text-transform: uppercase; }
+  .badge { padding: 0 5px; border-radius: 4px; background: #dae7fb; color: #637da5; font-size: 9px; font-weight: 650; line-height: 16px; letter-spacing: .02em; text-transform: none; }
+  .snippet { color: #40536c; font-size: 11.5px; line-height: 17px; overflow-wrap: anywhere; }
+  .snippet mark { padding: 0 1px; border-radius: 3px; background: #ffe45d; color: #223048; font-weight: 600; }
+  .hint { margin: 8px 3px 7px; color: #8a9bb0; font-size: 10px; line-height: 15px; }
+  .foot { border-top: 1px solid #e1eaf6; padding-top: 9px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #8092aa; font-size: 10px; }
+  .foot button { border: 1px solid #d2e0f4; border-radius: 6px; background: transparent; padding: 3px 8px; color: #7288a8; font: inherit; font-size: 10px; }
+  .foot .up { color: #7e6e2b; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="window">
+    <header class="topbar">
+      <div class="brand"><span class="brand-glyph">DS</span>DeepSeek Harness <small>Preview</small></div>
+      <div class="preview-tag">Illustrative preview</div>
+    </header>
+    <div class="workspace">
+      <section class="chat-pane">
+        <div class="chat-head">
+          <div>
+            <h1>Chat findbar demo</h1>
+            <p>Visible dialogue only · reasoning and tools excluded</p>
+          </div>
+          <div class="pill">visible dialogue · local search</div>
+        </div>
+        <div class="chat-scroll" id="chatScroll">
+          <div class="chat-stack">
+            <div class="msg user">
+              <span class="msg-label">You</span>
+              How do I <span class="kw" data-hit="0">search</span> a long conversation without losing my place?
+            </div>
+            <div class="msg assistant">
+              <span class="msg-label">Assistant</span>
+              <p>Press Ctrl+F to open the find bar. The <span class="kw" data-hit="1">search</span> stays local: the visible dialogue is loaded once and every match is found in the browser.</p>
+              <p>Use Enter and Shift+Enter to move between occurrences. The active result stays at the top of this list while the chat scrolls to the same occurrence, with about three lines of context above it.</p>
+              <p>The result list shows the whole sentence, so you can decide where to jump without opening every message.</p>
+            </div>
+            <div class="msg user">
+              <span class="msg-label">You</span>
+              Does it also <span class="kw" data-hit="2">search</span> reasoning or tool output?
+            </div>
+            <div class="msg assistant">
+              <span class="msg-label">Assistant</span>
+              <p>No. Only visible user text and final assistant text are <span class="kw" data-hit="3">searched</span>; reasoning, tool calls and tool results never appear in the results.</p>
+              <p>Matches are literal, case-insensitive and work across whitespace differences. Every occurrence is highlighted in the same yellow, including more than one inside a single message.</p>
+            </div>
+            <div class="msg user">
+              <span class="msg-label">You</span>
+              What happens when a message has more than one <span class="kw" data-hit="4">search</span> match?
+            </div>
+            <div class="msg assistant">
+              <span class="msg-label">Assistant</span>
+              <p>A second <span class="kw" data-hit="5">search</span> inside one message is a separate stop. Enter visits each occurrence in conversation order, and the result list follows along.</p>
+              <p>Ctrl+Alt+J closes the right sidebar. Ctrl+F returns focus to the query field at any time; type a new phrase and the list updates locally.</p>
+            </div>
+            <div class="msg user">
+              <span class="msg-label">You</span>
+              Is the full text of every loaded message searchable?
+            </div>
+            <div class="msg assistant">
+              <span class="msg-label">Assistant</span>
+              <p>All visible user text and final assistant text in the selected scope is searchable. The list holds the first 300 occurrences while the counter still reports the exact total.</p>
+            </div>
+            <div class="msg user">
+              <span class="msg-label">You</span>
+              Can it <span class="kw" data-hit="6">search</span> older history too?
+            </div>
+            <div class="msg assistant">
+              <span class="msg-label">Assistant</span>
+              <p>Yes. Choose Whole conversation to scan every visible message in the session, or Loaded window to scan only what is already loaded. The first <span class="kw" data-hit="7">search</span> can pause for a moment while the Host builds the corpus; after that everything stays local.</p>
+            </div>
+          </div>
+        </div>
+        <div class="composer">Message DeepSeek Harness… <span>Enter to send · Ctrl+F to search</span></div>
+      </section>
+
+      <aside class="search-pane">
+        <div class="search-head">
+          <div class="search-title">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.4" stroke="currentColor" stroke-width="1.7"/><path d="m12.7 12.7 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Search chat
+          </div>
+          <div class="search-sub">current conversation</div>
+        </div>
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.4" stroke="currentColor" stroke-width="1.7"/><path d="m12.7 12.7 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span class="query">search</span>
+          <span class="search-count" id="count">2 of 6</span>
+          <span class="nav"><span>↑</span><span>↓</span></span>
+          <span class="clear">×</span>
+        </div>
+        <div class="scopes"><span class="scope on">Whole conversation</span><span class="scope">Loaded window</span></div>
+        <div class="scope-note">Searches the complete visible conversation; the chat window is not changed.</div>
+        <div class="results" id="results">
+          <div class="result" data-index="0"><div class="result-head"><span class="badge">You</span> message</div><div class="snippet">How do I <mark>search</mark> a long conversation without losing my place?</div></div>
+          <div class="result" data-index="1"><div class="result-head"><span class="badge">Assistant</span> answer</div><div class="snippet">Press Ctrl+F to open the find bar. The <mark>search</mark> stays local: the visible dialogue is loaded once and every match is found in the browser.</div></div>
+          <div class="result" data-index="2"><div class="result-head"><span class="badge">You</span> message</div><div class="snippet">Does it also <mark>search</mark> reasoning or tool output?</div></div>
+          <div class="result" data-index="3"><div class="result-head"><span class="badge">Assistant</span> answer</div><div class="snippet">No. Only visible user text and final assistant text are <mark>searched</mark>; reasoning, tool calls and tool results never appear in the results.</div></div>
+          <div class="result" data-index="4"><div class="result-head"><span class="badge">You</span> message</div><div class="snippet">What happens when a message has more than one <mark>search</mark> match?</div></div>
+          <div class="result" data-index="5"><div class="result-head"><span class="badge">Assistant</span> answer</div><div class="snippet">A second <mark>search</mark> inside one message is a separate stop; Enter visits each occurrence and the result list follows along.</div></div>
+          <div class="result" data-index="6"><div class="result-head"><span class="badge">You</span> message</div><div class="snippet">Can it <mark>search</mark> older history too?</div></div>
+          <div class="result" data-index="7"><div class="result-head"><span class="badge">Assistant</span> answer</div><div class="snippet">The first <mark>search</mark> can pause for a moment while the Host builds the corpus; after that everything stays local.</div></div>
+        </div>
+        <div class="hint">Type a query. Enter — next match, Shift+Enter — previous. Ctrl+Alt+J — close the right sidebar.</div>
+        <div class="foot"><button>Search again</button><span class="up">synchronized scroll</span></div>
+      </aside>
+    </div>
+  </div>
+</div>
+<script>
+  const step = Math.max(0, Math.min(7, Number(new URLSearchParams(location.search).get('step') || 1)))
+  function showStep() {
+    const chat = document.getElementById('chatScroll')
+    const hit = document.querySelector('[data-hit="' + step + '"]')
+    const chatRect = chat.getBoundingClientRect()
+    const hitRect = hit.getBoundingClientRect()
+    const lineHeight = parseFloat(getComputedStyle(hit).lineHeight) || 20
+    chat.scrollTop = Math.max(0, chat.scrollTop + hitRect.top - chatRect.top - lineHeight * 3)
+    const rows = [...document.querySelectorAll('.result')]
+    rows.forEach((row, index) => row.classList.toggle('active', index === step))
+    const results = document.getElementById('results')
+    const row = rows[step]
+    const listRect = results.getBoundingClientRect()
+    const rowRect = row.getBoundingClientRect()
+    results.scrollTop = Math.max(0, results.scrollTop + rowRect.top - listRect.top)
+    document.getElementById('count').textContent = (step + 1) + ' of ' + rows.length
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(showStep))
+  else window.addEventListener('load', showStep)
+</script>
+</body>
+</html>
